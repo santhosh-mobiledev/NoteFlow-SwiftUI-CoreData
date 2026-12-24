@@ -11,6 +11,17 @@ NoteFlow is a simple and intuitive iOS notes application built using **SwiftUI, 
 - Automatically save notes locally using Core Data
 - Display notes sorted by last modified date
 
+## Screenshots
+
+### Notes List
+![Notes List](Screenshots/notes-list.png)
+
+### Create and Edit Note
+![Note Editor](Screenshots/note-editor.png)
+
+### Search Notes
+![Search Notes](Screenshots/search-notes.png)
+
 ## Technologies Used
 
 - **Language:** Swift
