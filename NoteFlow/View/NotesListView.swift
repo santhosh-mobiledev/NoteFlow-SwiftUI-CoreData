@@ -110,15 +110,23 @@ struct NotesListView: View {
 
     private var emptyState: some View {
         VStack(spacing: 12) {
-            Image(systemName: "note.text")
-                .font(.system(size: 48))
+            Image(systemName: "square.and.pencil")
+                .font(.system(size: 56))
                 .foregroundColor(.secondary)
 
             Text(viewModel.searchText.isEmpty
                  ? "No notes yet"
                  : "No matching notes")
-                .font(.title2)
+            .font(.title2)
+            .fontWeight(.semibold)
 
+            Text(!viewModel.searchText.isEmpty
+                 ? "Try searching with a different keyword.":"When you create a note, it will appear here.")
+            .font(.subheadline)
+            .foregroundColor(.secondary)
+            .multilineTextAlignment(.center)
+
+            
             if viewModel.searchText.isEmpty {
                 Button("Create a note") {
                     showEditor = true
