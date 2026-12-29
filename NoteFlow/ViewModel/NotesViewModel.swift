@@ -46,6 +46,7 @@ final class NotesViewModel: ObservableObject {
             NoteEntity.fetchRequest()
 
         request.sortDescriptors = [
+            NSSortDescriptor(key: "isPinned", ascending: false),
             NSSortDescriptor(
                 key: "updatedAt",
                 ascending: false
@@ -120,4 +121,14 @@ final class NotesViewModel: ObservableObject {
             return false
         }
     }
+    
+    func togglePin(for note:NoteEntity) {
+        note.isPinned.toggle()
+        note.updatedAt = Date()
+        _ = saveContext()
+        
+    }
+    
+    
+    
 }

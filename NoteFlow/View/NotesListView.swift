@@ -68,6 +68,9 @@ struct NotesListView: View {
     private var notesList: some View {
         List {
             ForEach(viewModel.filteredNotes, id: \.objectID) { note in
+                
+                HStack(spacing: 12){
+                    
                 NavigationLink {
                     NoteEditorView(
                         viewModel: viewModel,
@@ -75,37 +78,60 @@ struct NotesListView: View {
                     )
                 } label: {
                     noteRow(note)
+                }.buttonStyle(.plain)
+                    
+                   
+                    
+                    Button{
+                        viewModel.togglePin(for: note)
+                    } label: {
+                        Image(systemName: note.isPinned ? "pin.fill" : "pin")
+                                        .foregroundStyle(note.isPinned ? .orange : .gray)
+                                        .frame(width: 36, height: 36)
+                                        .contentShape(Rectangle())
+                    }.buttonStyle(.plain)
+                        .accessibilityLabel(
+                            note.isPinned ? "Unpin note" : "Pin note"
+                        )
+                    
+                    
+                    
                 }
+                
             }
             .onDelete { offsets in
                 let displayedNotes = viewModel.filteredNotes
-
+                
                 for index in offsets {
                     viewModel.deleteNote(displayedNotes[index])
                 }
             }
+        
         }
         .listStyle(.plain)
     }
 
     private func noteRow(_ note: NoteEntity) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-
-            Text(note.title ?? "Untitled")
-                .font(.headline)
-
-            Text(note.content ?? "")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
-                .lineLimit(2)
-
-            if let date = note.updatedAt {
-                Text(date, style: .date)
-                    .font(.caption)
+        
+            VStack(alignment: .leading, spacing: 6) {
+                
+                Text(note.title ?? "Untitled")
+                    .font(.headline)
+                
+                Text(note.content ?? "")
+                    .font(.subheadline)
                     .foregroundColor(.secondary)
+                    .lineLimit(2)
+                
+                if let date = note.updatedAt {
+                    Text(date, style: .date)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
             }
-        }
-        .padding(.vertical, 6)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity,alignment: .leading)
+        
     }
 
     private var emptyState: some View {
